@@ -4,14 +4,13 @@ for (const width of [320, 390]) {
   test(`phone typography stays consistent at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/');
-    const wordmark = page.locator('.mobile-home');
-    await expect(wordmark).toHaveCSS('font-style', 'italic');
-    await expect(wordmark).toHaveCSS('font-weight', '700');
-    await expect(wordmark).toHaveCSS('font-size', '18px');
-    await expect(wordmark).toHaveCSS('font-family', 'Arial, Helvetica, sans-serif');
+    const home = page.getByRole('link', { name: 'Almanac home', exact: true });
+    await expect(home).toHaveText('');
+    await expect(home.locator('img')).toBeVisible();
+    await expect(page.locator('.mobile-nav')).toHaveCSS('position', 'sticky');
     await expect(page.locator('.work-archive li > span').first()).toHaveCSS('font-size', '12px');
     const menu = page.locator('.mobile-menu summary');
-    const brandBounds = (await wordmark.boundingBox())!;
+    const brandBounds = (await home.boundingBox())!;
     const menuBounds = (await menu.boundingBox())!;
     expect(brandBounds.x + brandBounds.width).toBeLessThan(menuBounds.x);
 

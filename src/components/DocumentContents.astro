@@ -1,0 +1,16 @@
+---
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { headings } = Astro.props;
+const sections = headings.filter(h => h.depth === 2);
+const items = sections.length >= 4 ? sections : headings.filter(h => h.depth === 2 || h.depth === 3);
+---
+{items.length > 1 && (
+  <details class="page-contents">
+    <summary>On this page</summary>
+    <nav aria-label="Document sections">
+      <ul>{items.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+  </details>
+)}

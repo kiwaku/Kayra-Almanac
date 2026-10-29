@@ -11,6 +11,16 @@ const project = defineCollection({
     featured: z.boolean().default(false),  // NEW: for homepage
     badges: z.array(z.string()).default([]), // Badge types: oopart, ai/ml
     summary: z.string().optional(),        // Short summary for catalog/index
+    overview: z.object({
+      order: z.number().optional(),
+      subject: z.string(),
+      description: z.string(),
+      result: z.string().optional(),
+      context: z.string().optional(),
+      evidence: z.string().optional(),
+      evidenceLabel: z.string().optional(),
+      evidenceAlt: z.string().optional(),
+    }).optional(),
     metrics: z.object({
       loc: z.number().optional(),
       gpu_hours: z.number().optional(),

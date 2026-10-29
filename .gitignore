@@ -18,6 +18,10 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# cache / local data
+cache/
+navidrome.db
+
 # playwright test output
 test-results/
 playwright-report/

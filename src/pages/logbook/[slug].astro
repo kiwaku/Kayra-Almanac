@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
+import DocumentContents from '../../components/DocumentContents.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('logbook');
@@ -12,10 +13,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { data, body } = entry;
-const { Content } = await entry.render();
+const { Content, headings } = await entry.render();
+const project = data.project ? (await getCollection('projects')).find(p => p.data.id === data.project) : undefined;
 ---
 <Base title={`${data.title} — Logbook`} rawMarkdown={body}>
   <article class="logbook-entry">
+    <p class="document-back"><a href="/logbook">All log entries</a></p>
     <h1>{data.title}</h1>
     <div class="meta">
       <span class="date">{data.date}</span>
@@ -24,10 +27,11 @@ const { Content } = await entry.render();
           {data.tags.map(tag => <span class="tag">{tag}</span>)}
         </span>
       )}
-      {data.project && <span class="project">Project: {data.project}</span>}
+      {project && <span class="project"><a href={`/projects/${project.data.id}`}>{project.data.title}</a></span>}
       {data.anomaly && <span class="anomaly">⚠︎ Anomaly</span>}
     </div>
 
+    <DocumentContents headings={headings} />
     <div class="content">
       <Content />
     </div>

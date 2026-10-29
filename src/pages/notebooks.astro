@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
-const notes = await getCollection('notebooks');
+const notes = (await getCollection('notebooks')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 // Generate markdown
 const rawMarkdown = `# Notebooks — All Notes
@@ -19,7 +19,7 @@ ${note.body}
     {notes.map(note => (
       <li>
         <a href={`/notebooks/${note.slug}`}>{note.data.title}</a>
-        {note.data.date && <span class="muted"> · {note.data.date}</span>}
+        {note.data.date && <time class="entry-date" datetime={note.data.date}>{note.data.date}</time>}
       </li>
     ))}
   </ul>

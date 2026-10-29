@@ -3,8 +3,7 @@ title: "Custom LibreWolf: Hardening Overlay + Per-Profile Personalisation"
 date: "2026-04-24"
 tags: ["custom-librewolf", "librewolf", "arkenfox", "policies", "dns", "dot", "userchrome"]
 project: custom-librewolf
-images:
-  - "/artifacts/custom-librewolf/dock-launchers.png"
+images: []
 anomaly: false
 ---
 
@@ -109,11 +108,7 @@ Daily profile extension set after install:
 - uBlock Origin (`uBlock0@raymondhill.net`) — default-deny tracker / ad blocking
 - Skip Redirect (`skipredirect@sblask`) — strip aggregator redirect URLs
 
-<div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/dock-launchers.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/dock-launchers.png" alt="macOS Dock — LibreWolf-Daily.app and LibreWolf-Clean.app launchers, plain LibreWolf.app absent" loading="lazy" />
-  </a>
-</div>
+*The Dock launcher screenshot is not included in this archive.*
 
 The two profile launcher bundles installed by `librewolf/launchers/install-launchers.sh` sit in `/Applications/Browsers/` and go in the Dock. The plain `LibreWolf.app` is deliberately not in the Dock — every browser session goes through a profile launcher.
 

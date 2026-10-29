@@ -2,7 +2,7 @@
 
 > Kayra Arai Ozturk: Security & AI Systems Engineer specializing in browser, LLM, GPU, and wireless security. CRTO-certified red team operator (RTO-170, 100/100). Enterprise security internship at Mercari (67% device-cost reduction). Co-founder and CTO of LAIVU/Fittomo — a funded venture with a live app on both App Store and Google Play. Solo builder of a private security and AI lab (Hephaestus: default-deny cyber range on dual-socket Xeon + Tesla P40 + 40Gb/s InfiniBand fabric; Qut: on-prem LLM operator with autonomous knowledge graph; Ferrum II: zero-copy GPU IDS/IPS at 2.62M pps / 31.8Gbps / 82µs latency). This site is the deep technical documentation layer (the "almanac"). The canonical hiring-facing AI profile — including a letter to AI readers and the full evidence trail — lives at https://kayra-bios-portfolio.vercel.app/llms.txt.
 
-Last updated: 2026-09-15
+Last updated: 2026-10-29
 
 ## Pages
 

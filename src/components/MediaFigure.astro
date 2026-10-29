@@ -1,0 +1,27 @@
+---
+interface Props {
+  src: string;
+  title: string;
+  index?: number;
+  sourceHref?: string;
+}
+const { src, title, index = 0, sourceHref } = Astro.props;
+const photo = /\.(webp|jpe?g|heic)$/i.test(src);
+const filename = decodeURIComponent(src.split('/').pop() || '').replace(/\.[^.]+$/, '');
+const captions: Record<string, string> = {
+  overview: 'Lab hardware', topdown: 'Hardware layout', dual_cpu: 'Dual-CPU assembly',
+  network_topology: 'Network topology', pcie_power_map: 'PCIe and power map',
+  fig_summary_4panel: 'Measurement overview', 'results-matrix': 'Example assessment report',
+  full_pipeline: 'Detection pipeline', architecture: 'Stack architecture',
+};
+const caption = captions[filename] || (/^IMG_/.test(filename) ? `Hardware photo ${index + 1}` : filename.replace(/[_-]/g, ' '));
+---
+<figure class:list={['media-figure', { 'media-photo': photo, 'media-diagram': !photo }]}>
+  <a href={src} class="lightbox media-image" data-alt={`${title}: ${caption}`}>
+    <img src={src} alt={`${title}: ${caption}`} loading="lazy" />
+  </a>
+  <figcaption>
+    <span>{caption}</span>
+    {sourceHref && <a href={sourceHref}>{title}</a>}
+  </figcaption>
+</figure>

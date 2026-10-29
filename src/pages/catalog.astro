@@ -28,7 +28,7 @@ ${p.data.metrics?.loc ? `LOC: ${p.data.metrics.loc}` : ''}
 <Base title="Catalog — Projects" rawMarkdown={rawMarkdown}>
   <h1>Catalog</h1>
   <Filters />
-  <div id="filter-status" style="margin-bottom:12px; font-size:14px; font-family:var(--mono);"></div>
+  <div id="filter-status" role="status" aria-live="polite" style="margin-bottom:12px; font-size:14px; font-family:var(--mono);"></div>
   <ol class="numlist" id="project-list">
     {await Promise.all(all.map(async (project) => {
       const { data } = project;
@@ -36,10 +36,11 @@ ${p.data.metrics?.loc ? `LOC: ${p.data.metrics.loc}` : ''}
       return (
         <li class="block" id={data.id} data-domain={data.domain.join(' ')} data-status={data.status} data-year={data.year}>
           <h2><a href={`/projects/${data.id}`}>{data.title}</a> <span class="muted">({data.year})</span> <ProjectBadges featured={data.featured} badges={data.badges} /></h2>
-          <div class="abstract">
+          <p class="catalog-summary">{data.overview?.description}</p>
+          <div class="abstract catalog-detail">
             {data.summary ? <div set:html={data.summary} /> : <Content />}
           </div>
-          <ArtifactRow artifacts={data.artifacts} images={data.images} projectId={data.id} />
+          <div class="catalog-detail"><ArtifactRow artifacts={data.artifacts} images={data.images} projectId={data.id} /></div>
           <div class="badges">
             {data.domain.map(tag=> <span class="tag">{tag}</span>)}
             <span class={`badge ${data.status}`}>{data.status}</span>

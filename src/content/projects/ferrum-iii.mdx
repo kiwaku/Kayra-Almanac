@@ -5,6 +5,12 @@ year: 2026
 domain: ["ai", "security"]
 status: "active"
 featured: false
+overview:
+  subject: "Network defense / evaluation"
+  description: "Evaluated Ferrum on CIC-IDS2017, compared it with a reproducible MLP baseline, and added novelty detection after testing and retiring the spiking-network direction."
+  evidence: "/artifacts/ferrum-iii/fig3_auroc_grid.png"
+  evidenceLabel: "Evaluation results"
+  evidenceAlt: "Ferrum Layer III AUROC evaluation grid."
 badges: ["ai/ml"]
 summary: "<strong>From working system to peer-reviewable paper</strong> — the three-week sprint that turned the zero-copy NIDS of Layer II into a defensible research artifact. Real-data retraining, honest baselines, and a novelty-detection head — plus a pre-registered pivot that retired the spiking-network direction on evidence.<ul><li>CIC-IDS2017 retrain with a two-split eval (ordinary + unseen-sub-attack OOD)</li><li>Head-to-head against MLP4NIDS (Rosay 2021): −0.029 macro-F1 at 1/22 the parameters</li><li>Mahalanobis++ OOD head: zero-day AUROC 0.56 → 0.97, +6 µs at 4.8 Mpps</li><li>SNN direction sunset on a pre-registered clause after a two-phase miss</li></ul>"
 metrics: { dataset_size: "CIC-IDS2017" }

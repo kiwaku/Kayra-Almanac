@@ -154,7 +154,9 @@
   const canvas = document.getElementById('velocity-canvas') as HTMLCanvasElement;
   const ctx = canvas?.getContext('2d');
 
-  if (!cursorXEl || !cursorYEl || !scrollEl || !timeEl || !screenEl || !windowEl || !dprEl || !uaEl || !cpuEl || !canvas || !ctx) {
+  if (!window.matchMedia('(min-width: 1101px) and (pointer: fine)').matches) {
+    // Hidden panels do not need the metrics animation loop.
+  } else if (!cursorXEl || !cursorYEl || !scrollEl || !timeEl || !screenEl || !windowEl || !dprEl || !uaEl || !cpuEl || !canvas || !ctx) {
     console.warn('InstrumentPanel: missing DOM elements');
   } else {
     // State

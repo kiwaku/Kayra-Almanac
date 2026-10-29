@@ -1,0 +1,72 @@
+<dialog id="lightbox" aria-label="Evidence image" aria-describedby="viewer-caption">
+  <div class="viewer-toolbar">
+    <button type="button" data-zoom aria-pressed="false">Zoom in</button>
+    <a data-original target="_blank" rel="noopener noreferrer">Open original</a>
+    <button type="button" data-close autofocus>Close</button>
+  </div>
+  <div class="viewer-viewport" tabindex="0" aria-label="Image; scroll to explore when zoomed">
+    <img alt="" />
+  </div>
+  <p id="viewer-caption" aria-live="polite"></p>
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#lightbox')!;
+  const image = viewer.querySelector('img')!;
+  const viewport = viewer.querySelector<HTMLElement>('.viewer-viewport')!;
+  const zoom = viewer.querySelector<HTMLButtonElement>('[data-zoom]')!;
+  const original = viewer.querySelector<HTMLAnchorElement>('[data-original]')!;
+  const close = viewer.querySelector<HTMLButtonElement>('[data-close]')!;
+  const caption = viewer.querySelector<HTMLElement>('#viewer-caption')!;
+  let opener: HTMLAnchorElement | null = null;
+  let previousOverflow = '';
+
+  function resetZoom() {
+    viewer.classList.remove('is-zoomed');
+    image.style.width = '';
+    zoom.textContent = 'Zoom in';
+    zoom.setAttribute('aria-pressed', 'false');
+    viewport.scrollTo(0, 0);
+  }
+
+  zoom.addEventListener('click', () => {
+    if (viewer.classList.contains('is-zoomed')) {
+      resetZoom();
+    } else {
+      viewer.classList.add('is-zoomed');
+      image.style.width = `${Math.max(image.naturalWidth, viewport.clientWidth * 2)}px`;
+      zoom.textContent = 'Fit image';
+      zoom.setAttribute('aria-pressed', 'true');
+    }
+  });
+
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer || event.target === viewport) viewer.close();
+  });
+  viewer.addEventListener('close', () => {
+    document.body.style.overflow = previousOverflow;
+    resetZoom();
+    opener?.focus({ preventScroll: true });
+  });
+  image.addEventListener('error', () => {
+    caption.textContent = 'Image could not load. Try opening the original.';
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a.lightbox, a.thumb');
+    if (!link) return;
+    event.preventDefault();
+    opener = link;
+    resetZoom();
+    image.alt = link.dataset.alt || link.querySelector('img')?.alt || 'Project evidence';
+    caption.textContent = image.alt;
+    image.src = link.href;
+    original.href = link.href;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    viewer.showModal();
+  });
+</script>

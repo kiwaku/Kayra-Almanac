@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
+import DocumentContents from '../../components/DocumentContents.astro';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notebooks');
@@ -12,10 +13,11 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props;
 const { data, body } = note;
-const { Content } = await note.render();
+const { Content, headings } = await note.render();
 ---
 <Base title={`${data.title} — Notebooks`} rawMarkdown={body}>
   <article class="notebook-entry">
+    <p class="document-back"><a href="/notebooks">All notebooks</a></p>
     <h1>{data.title}</h1>
     <div class="meta">
       {data.date && <span class="date">{data.date}</span>}
@@ -26,6 +28,7 @@ const { Content } = await note.render();
       )}
     </div>
 
+    <DocumentContents headings={headings} />
     <div class="content">
       <Content />
     </div>

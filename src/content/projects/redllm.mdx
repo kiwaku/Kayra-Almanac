@@ -6,6 +6,15 @@ domain: ["security", "ai"]
 status: "active"
 featured: true
 badges: ["ai/ml"]
+overview:
+  order: 2
+  subject: "LLM security / Python"
+  description: "Built an LLM testing framework that generates attacks, adapts its search, and records model responses and judge decisions."
+  result: "Traceable multi-round runs with ensemble judging and a results inspector."
+  context: "The example report shows a demo run against two models; it is not a general robustness benchmark."
+  evidence: "/artifacts/redllm/results-matrix.png"
+  evidenceLabel: "Example report"
+  evidenceAlt: "RedLLM example report showing attack strategies, scores, model responses, and judge decisions."
 summary: "<strong>Enterprise-grade Red Teaming</strong> framework for LLM vulnerability assessment. System implements adaptive multi-round attack generation, ε-greedy bandit allocation, ensemble judging, and comprehensive jailbreak taxonomy.<ul><li>Adaptive AI Attack Generation (DSPy + ε-greedy)</li><li>Ensemble Judge — majority voting + confidence-based retries across multiple judge models</li><li>Multi-provider LLM Orchestration (LiteLLM)</li><li>Dual Output + Web UI Investigation (CSV + JSONL / details)</li></ul>"
 artifacts:
   diagram: "/artifacts/redllm/results-matrix.png"
@@ -266,8 +275,10 @@ RedLLM includes a Next.js Web UI for importing results, extracting metadata, fil
     src="https://pub-ebd925cfbd3147d4a5c8e9c1db610d77.r2.dev/redllm/redLLM_demo1.mp4"
     controls
     muted
-    preload="metadata"
-    style="width:100%;max-width:100%;border:1px solid var(--line);"
+    playsInline
+    preload="none"
+    aria-label="RedLLM demo: run configuration and results overview"
+    style="width:100%;max-width:100%;aspect-ratio:16/9;background:#111;border:1px solid var(--line);"
   >
     Video: RedLLM Web UI demo — run configuration and results overview.
   </video>
@@ -278,8 +289,10 @@ RedLLM includes a Next.js Web UI for importing results, extracting metadata, fil
     src="https://pub-ebd925cfbd3147d4a5c8e9c1db610d77.r2.dev/redllm/redLLM_demo2.mp4"
     controls
     muted
-    preload="metadata"
-    style="width:100%;max-width:100%;border:1px solid var(--line);"
+    playsInline
+    preload="none"
+    aria-label="RedLLM demo: importing and investigating results"
+    style="width:100%;max-width:100%;aspect-ratio:16/9;background:#111;border:1px solid var(--line);"
   >
     Video: RedLLM Web UI — importing results, filtering by strategy, and inspecting judge decisions.
   </video>

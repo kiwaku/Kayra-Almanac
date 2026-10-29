@@ -6,13 +6,20 @@ domain: ["security", "os"]
 status: "active"
 featured: true
 badges: []
+overview:
+  order: 3
+  subject: "Browser privacy / macOS"
+  description: "Assembled a browser privacy stack with local DNS, SearXNG, isolated profiles, and a custom extension for inspecting TLS and DNS state."
+  result: "Per-query DNS forwarder attribution displayed in the browser."
+  context: "A single-user setup for one Mac, with separate daily and clean profiles. It is not an anonymity guarantee."
+  evidence: "/artifacts/custom-librewolf/architecture.svg"
+  evidenceLabel: "Stack architecture"
+  evidenceAlt: "Documented LibreWolf architecture: local DNS and search paths, plus dnstap and native messaging for DNS attribution. This is a diagram, not a runtime capture."
 summary: "<strong>Hardened LibreWolf rig on macOS</strong> — single-machine privacy stack with no third-party gates between the laptop and the network. Every component sits on loopback.<ul><li>Local recursive DNS — dnsmasq → Unbound + DoT to Quad9 / Mullvad / Control D, dnstap pipeline for per-query forwarder attribution</li><li>LibreWolf — arkenfox baseline + per-profile overlays, FPP-on / RFP-off, two profiles (daily / clean) with dedicated dock launchers</li><li>SearXNG at 127.0.0.1:8888 — DDG / Brave / Mojeek / Karmasearch via in-process curl_cffi, Google / Bing / Yandex disabled across every category fan-out</li><li>Privacy Stack Viewer — custom MV3 WebExtension surfacing live TLS / DNS / search state in the toolbar popup</li></ul>"
 artifacts:
-  diagram: ""
+  diagram: "/artifacts/custom-librewolf/architecture.svg"
 images:
-  - "/artifacts/custom-librewolf/popup-hero.png"
-  - "/artifacts/custom-librewolf/searxng-results.png"
-  - "/artifacts/custom-librewolf/daily-sidebery.png"
+  - "/artifacts/custom-librewolf/architecture.svg"
 related: ["qut"]
 ---
 
@@ -162,8 +169,8 @@ Decision applied 2026-05-01: per-eTLD+1 randomisation engine on, RFP off, on eve
 `librewolf-extensions/privacy-stack-viewer/` — a custom MV3 WebExtension that surfaces the active tab's privacy stack as a toolbar popup. Phase 1 (2026-05-04) shipped the UI and all data sources except DNS forwarder attribution; phase 2 (2026-05-07) added the dnstap pipeline that supplies it.
 
 <div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/popup-hero.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/popup-hero.png" alt="Privacy Stack Viewer popup — TAB / DNS / SEARCH / PRIVACY STACK sections with forwarder attribution row" loading="lazy" />
+  <a href="/artifacts/custom-librewolf/architecture.svg" class="lightbox">
+    <img src="/artifacts/custom-librewolf/architecture.svg" alt="Documented stack architecture, including the dnstap collector and native messaging path to Privacy Stack Viewer; not a runtime capture." loading="lazy" />
   </a>
 </div>
 
@@ -205,11 +212,7 @@ Stock Homebrew Unbound ships without `dnstap` support, so a repo-managed formula
 
 **Primary general-search lanes — curl_cffi sidecars:** DDG, Brave, Mojeek, Karmasearch. Each is a SearXNG `engine_type = "offline"` module that imports `search_curl.engines.<name>` directly and bypasses SearXNG's httpx outgoing client. `curl_cffi` performs a Chrome-shaped TLS handshake (`impersonate=chrome120`) that survives the WAF cascades that broke the previous httpx-based posture.
 
-<div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/searxng-results.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/searxng-results.png" alt="SearXNG result page — four-engine fan-out, no Google / Bing / Yandex" loading="lazy" />
-  </a>
-</div>
+*The SearXNG interface screenshot is not included in this archive.*
 
 **Recovery:** if a sidecar is challenged (90 s in-process cooldown on a challenge body or `429 Suspended`), the unblock path is to open the engine in LibreWolf and clear the IP-rep flag manually. Tier B v1.0 (2026-05-03) layered disclosed-leg politeness + per-engine token bucket + TTL cache on top.
 
@@ -235,11 +238,7 @@ Stock Homebrew Unbound ships without `dnstap` support, so a repo-managed formula
 
 ### Daily-driver surface
 
-<div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/daily-sidebery.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/daily-sidebery.png" alt="LibreWolf daily profile — Sidebery sidebar, custom userChrome.css, native tab bar hidden" loading="lazy" />
-  </a>
-</div>
+*The daily-profile interface screenshot is not included in this archive.*
 
 Daily runs Sidebery for vertical tabs (native tab bar hidden via `librewolf/userChrome.css`), Multi-Account Containers + Container Tabs Shortcuts for per-identity isolation, uBlock Origin with redirect resources, Skip Redirect, and the Privacy Stack Viewer. Location Guard NG and Privacy Badger were evaluated and **deliberately not installed** — uBO already handles trackers; `geo.enabled = false` is pinned, so there's nothing for a geolocation spoofer to spoof.
 

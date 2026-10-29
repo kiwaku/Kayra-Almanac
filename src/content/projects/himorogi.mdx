@@ -5,6 +5,12 @@ year: 2025
 domain: [ "os", "security" ]
 status: "active"
 featured: true
+overview:
+  subject: "Operating systems / RAM boot"
+  description: "Built a RAM-boot Debian environment using initrd modifications, with BIOS/UEFI support and optional persistent storage for otherwise temporary experiments."
+  evidence: "/artifacts/himorogi/arch.png"
+  evidenceLabel: "Boot architecture"
+  evidenceAlt: "Himorogi RAM-boot system architecture."
 badges: ["oopart"]
 summary: "<strong>RAM-boot</strong> Debian (BIOS/UEFI); <code>toram</code> + initrd surgery. Goal: ultrafast trusted boot for volatile experiments; wipe-on-shutdown.<ul><li>Cold boot: <strong>11.2s</strong> (UEFI), 14.9s (BIOS)</li><li>ISO + PXE; persistent overlay optional</li><li>Wipe script nukes ephemeral mounts on poweroff</li></ul>"
 metrics: { loc: 12000, boot_sec: 11.2 }

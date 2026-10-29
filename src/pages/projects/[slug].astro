@@ -2,6 +2,8 @@
 import Base from '../../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
 import ProjectBadges from '../../components/ProjectBadges.astro';
+import DocumentContents from '../../components/DocumentContents.astro';
+import MediaFigure from '../../components/MediaFigure.astro';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -13,7 +15,8 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { data, body } = project;
-const { Content } = await project.render();
+const { Content, headings } = await project.render();
+const repository = data.artifacts?.readme && !data.artifacts.readme.includes('github.com/you/') ? data.artifacts.readme : undefined;
 
 const allProjects = await getCollection('projects');
 const relatedProjects = (data.related || [])
@@ -27,9 +30,33 @@ const projectLogs = allLogs
 ---
 <Base title={`${data.title} — Project`} rawMarkdown={body}>
   <article class="project-page">
+    <p class="document-back"><a href="/catalog">All projects</a></p>
     <h1>{data.title} <span class="muted">({data.year})</span> <ProjectBadges featured={data.featured} badges={data.badges} /></h1>
 
-    <div class="abstract">
+    {data.overview && (
+      <section class="project-overview" aria-label="Project overview">
+        <p class="work-subject">{data.overview.subject}</p>
+        <p>{data.overview.description}</p>
+        {data.overview.result && <p class="work-result">{data.overview.result}</p>}
+        {data.overview.context && <p class="overview-context">{data.overview.context}</p>}
+        <nav class="work-actions" aria-label="Project sections">
+          <a href="#build-notes">Build notes</a>
+          {projectLogs.length > 0 && <a href="#project-logbook">Logbook</a>}
+          {repository && <a href={repository}>Repository</a>}
+          {data.id === 'ferrum-ii' && <a href="/projects/ferrum-iii">Layer III evaluation</a>}
+        </nav>
+        {data.overview.evidence && <figure class="overview-evidence">
+          <a href={data.overview.evidence} class="lightbox">
+            <img src={data.overview.evidence} alt={data.overview.evidenceAlt} loading="lazy" />
+          </a>
+          <figcaption>{data.overview.evidenceLabel} <a href={data.overview.evidence} class="lightbox" data-alt={data.overview.evidenceAlt}>Enlarge image</a></figcaption>
+        </figure>}
+        <DocumentContents headings={headings} />
+      </section>
+    )}
+
+    <div class="abstract" id="build-notes">
+      {data.overview && <h2 class="mobile-notes-heading">Build notes</h2>}
       <Content />
     </div>
 
@@ -50,19 +77,15 @@ const projectLogs = allLogs
     {data.images && data.images.length > 0 && (
       <div class="images-section">
         <h2>Images</h2>
-        <div class="images-grid">
-          {data.images.map((img) => (
-            <a href={img} class="lightbox thumb">
-              <img src={img} alt={data.title} loading="lazy" />
-            </a>
-          ))}
+        <div class="media-gallery">
+          {data.images.map((img, index) => <MediaFigure src={img} title={data.title} index={index} />)}
         </div>
       </div>
     )}
 
     {/* Logbook entries */}
     {projectLogs.length > 0 && (
-      <div class="related-section">
+      <div class="related-section" id="project-logbook">
         <h2>Logbook</h2>
         <ul>
           {projectLogs.map(log => (
@@ -82,8 +105,8 @@ const projectLogs = allLogs
         {relatedProjects.map(p => (
           <li><a href={`/projects/${p.data.id}`}>{p.data.title}</a> <span class="muted">— {p.data.status}</span></li>
         ))}
-        {data.artifacts?.readme && (
-          <li><a href={data.artifacts.readme}>README</a></li>
+        {repository && (
+          <li><a href={repository}>README</a></li>
         )}
         {data.artifacts?.postmortem && (
           <li><a href={data.artifacts.postmortem}>Postmortem / Notes</a></li>

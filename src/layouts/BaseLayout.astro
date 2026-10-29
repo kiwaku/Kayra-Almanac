@@ -4,6 +4,9 @@ import LeftNav from '../components/LeftNav.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import InstrumentPanel from '../components/InstrumentPanel.astro';
 import { profile } from '../data/profile';
+import MobileNav from '../components/MobileNav.astro';
+import ImageViewer from '../components/ImageViewer.astro';
+import DocumentEnhancements from '../components/DocumentEnhancements.astro';
 const { title = 'Kayra — Workshop Almanac', rawMarkdown } = Astro.props;
 const pageTitle = title === 'Kayra — Workshop Almanac'
   ? title
@@ -45,7 +48,10 @@ const structuredData = {
           <img src="/black_sign.gif" alt="Kayra signature" class="logo">
         </a>
       </div>
+      <span class="mobile-site-label">Workshop Almanac</span>
     </header>
+
+    <MobileNav />
 
     <aside class="portfolio-bar" aria-label="Professional portfolio">
       <span class="portfolio-prompt" aria-hidden="true">&gt;</span>
@@ -60,14 +66,22 @@ const structuredData = {
       </aside>
       <section class="content">
         <slot />
-        <details class="raw">
+        {rawMarkdown && <details class="raw">
           <summary>Raw Markdown</summary>
           {rawMarkdown && <pre><code>{rawMarkdown}</code></pre>}
-        </details>
+        </details>}
       </section>
     </main>
 
     <footer class="nav-footer">
+      <div class="mobile-footer">
+        <nav aria-label="Contact and external links">
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a href={profile.links.github}>GitHub</a>
+          <a href={profile.links.linkedin}>LinkedIn</a>
+        </nav>
+        <small>Workshop Almanac · {profile.siteUpdatedDisplay}</small>
+      </div>
       <address>
         {Astro.url.pathname !== '/' && (
           <div class="back-to-index"><small>↑ <a href="/">Back to index</a></small></div>
@@ -106,6 +120,8 @@ const structuredData = {
     <div id="portal-overlay" hidden aria-hidden="true"></div>
 
     <InstrumentPanel />
+    <ImageViewer />
+    <DocumentEnhancements />
 
     <!-- SNN PANEL -->
     <div id="snn-panel" class="snn-panel">
@@ -246,108 +262,14 @@ const structuredData = {
 </script>
 
 <script is:inline>
-(function(){
-  let currentZoom = 1;
-  const zoomLevels = [1, 2];
-  let zoomIndex = 0;
-
-  document.addEventListener('click', function(e){
-    if(!e.target || !(e.target instanceof Element)) return;
-    const a = e.target.closest('a.lightbox, a.thumb');
-    if(!a) return;
-    e.preventDefault();
-
-    let lb = document.getElementById('lightbox');
-    if(!lb){
-      lb = document.createElement('div');
-      lb.id = 'lightbox';
-      lb.innerHTML = '<div class="lightbox-container"><img alt=""><div class="zoom-hint">🔍 Click to zoom · ESC to close</div></div><button aria-label="Close">×</button>';
-      document.body.appendChild(lb);
-
-      // Close on background click
-      lb.addEventListener('click', function(ev){
-        if(ev.target === lb || ev.target.tagName === 'BUTTON'){
-          lb.hidden = true;
-          zoomIndex = 0;
-          const img = lb.querySelector('img');
-          if(img) {
-            img.style.transform = 'scale(1)';
-            img.style.transformOrigin = 'center center';
-            img.style.cursor = 'zoom-in';
-          }
-        }
-      });
-
-      // Zoom on image click
-      const container = lb.querySelector('.lightbox-container');
-      if(container){
-        container.addEventListener('click', function(ev){
-          const img = lb.querySelector('img');
-          if(!img || ev.target !== img) return;
-          ev.stopPropagation();
-
-          // Calculate cursor position relative to image
-          const rect = img.getBoundingClientRect();
-          const x = ((ev.clientX - rect.left) / rect.width) * 100;
-          const y = ((ev.clientY - rect.top) / rect.height) * 100;
-
-          zoomIndex = (zoomIndex + 1) % zoomLevels.length;
-          currentZoom = zoomLevels[zoomIndex];
-
-          // Set transform origin to cursor position, then zoom
-          img.style.transformOrigin = x + '% ' + y + '%';
-          img.style.transform = 'scale(' + currentZoom + ')';
-          img.style.cursor = currentZoom < zoomLevels[zoomLevels.length - 1] ? 'zoom-in' : 'zoom-out';
-
-          // Update hint
-          const hint = lb.querySelector('.zoom-hint');
-          if(hint) {
-            hint.textContent = currentZoom > 1 ? '🔍 Click to zoom out · ESC to close' : '🔍 Click to zoom · ESC to close';
-          }
-        });
-      }
-
-      // Close on ESC
-      document.addEventListener('keydown', function(ev){
-        if(ev.key === 'Escape' && lb && !lb.hidden){
-          lb.hidden = true;
-          zoomIndex = 0;
-          const img = lb.querySelector('img');
-          if(img) {
-            img.style.transform = 'scale(1)';
-            img.style.transformOrigin = 'center center';
-            img.style.cursor = 'zoom-in';
-          }
-        }
-      });
-    }
-
-    const img = lb.querySelector('img');
-    if(img && a instanceof HTMLAnchorElement) {
-      img.src = a.href;
-      img.style.transform = 'scale(1)';
-      img.style.transformOrigin = 'center center';
-      img.style.cursor = 'zoom-in';
-      zoomIndex = 0;
-    }
-    lb.hidden = false;
-
-    // Reset hint
-    const hint = lb.querySelector('.zoom-hint');
-    if(hint) hint.textContent = '🔍 Click to zoom · ESC to close';
-  });
-})();
-</script>
-
-<script is:inline>
 // ============================================================
 // SNN PANEL IMPLEMENTATION (6→8→4)
 // ============================================================
 
 (function() {
-  // Desktop-only gate — decision 02 §9. Skip parsing the SNN panel on mobile.
+  // Match the panel's visibility rule so hidden instruments do no animation work.
   window.__snnRan = false;
-  if (typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 768px)').matches) {
+  if (typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 1101px) and (pointer: fine)').matches) {
     return;
   }
   window.__snnRan = true;

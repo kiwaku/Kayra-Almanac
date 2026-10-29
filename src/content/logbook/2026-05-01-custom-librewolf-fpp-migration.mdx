@@ -3,8 +3,7 @@ title: "Custom LibreWolf: FPP on, RFP off — and the Multi-Engine search-curl"
 date: "2026-05-01"
 tags: ["custom-librewolf", "librewolf", "fingerprinting", "fpp", "searxng", "curl_cffi"]
 project: custom-librewolf
-images:
-  - "/artifacts/custom-librewolf/creepjs-result.png"
+images: []
 anomaly: false
 ---
 
@@ -32,11 +31,7 @@ RFP off is **explicit**, not just absent. The Mozilla support corpus already sho
 
 **Conservative starting set:** no `granularOverrides` preloaded. LibreWolf ships a curated default override list from Mozilla's remote-settings collection; entries get added only when a specific site breaks.
 
-<div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/creepjs-result.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/creepjs-result.png" alt="CreepJS fingerprint result on the daily profile — randomisation evidence with trust score intact" loading="lazy" />
-  </a>
-</div>
+*The CreepJS result screenshot is not included in this archive.*
 
 The `docs/fpp-migration.md` doc covers the schema + override examples so future audits don't need to re-derive the syntax.
 

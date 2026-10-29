@@ -3,8 +3,7 @@ title: "Custom LibreWolf: dnstap Pipeline + Privacy Stack Viewer Phase 2"
 date: "2026-05-07"
 tags: ["custom-librewolf", "librewolf", "webextension", "dns", "dnstap", "unbound", "native-messaging"]
 project: custom-librewolf
-images:
-  - "/artifacts/custom-librewolf/popup-hero.png"
+images: []
 anomaly: false
 ---
 
@@ -220,11 +219,7 @@ The path is absolute — Mozilla won't expand `~`. The `allowed_extensions` is t
 
 Open LibreWolf daily → navigate to `https://en.wikipedia.org` → click the Privacy Stack Viewer toolbar icon. The popup opens, DNS section shows the forwarder list, and the attribution row reads: `via Quad9` (or whichever upstream Unbound actually used for that recursion).
 
-<div class="diagram-section">
-  <a href="/artifacts/custom-librewolf/popup-hero.png" class="lightbox">
-    <img src="/artifacts/custom-librewolf/popup-hero.png" alt="Privacy Stack Viewer popup with phase 2 attribution row — TAB / DNS (with forwarder attribution) / SEARCH / PRIVACY STACK" loading="lazy" />
-  </a>
-</div>
+*The Privacy Stack Viewer screenshot is not included in this archive. The [stack architecture diagram](/artifacts/custom-librewolf/architecture.svg) shows the documented attribution path.*
 
 The shipped version still has one rough edge — the original attribution correlation window was pre-only, but Firefox's `webRequest.onBeforeRequest` fires when the request is queued, *before* the connect-time DNS resolution, so the dnstap response message lands a few hundred ms **after** `navStartedAtMs` in real-world traffic. Pre-only correlation was systematically rejecting healthy events with `no_evidence`. Fix landed 2026-05-08 as a bidirectional `LOOKAHEAD_WINDOW_MS`. The hero shot above is post-fix.
 

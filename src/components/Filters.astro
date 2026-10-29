@@ -1,4 +1,4 @@
-<div class="filters">
+<div class="filters desktop-filters">
   <span>Domain:</span>
   <a href="?" data-filter="all">all</a>
   <a href="?domain=ai" data-filter="domain" data-value="ai">ai</a>
@@ -11,12 +11,38 @@
   <a href="?status=paused" data-filter="status" data-value="paused">paused</a>
 </div>
 
+<details class="phone-filters">
+  <summary>Filter projects</summary>
+  <form action="/catalog" method="get">
+    <div class="filter-field">
+      <label for="phone-domain">Domain</label>
+      <select id="phone-domain" name="domain">
+        <option value="">All domains</option>
+        <option value="ai">AI</option><option value="security">Security</option>
+        <option value="os">Operating systems</option><option value="hardware">Hardware</option>
+        <option value="rf">RF</option><option value="ux">UX</option><option value="viz">Visualization</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="phone-status">Status</label>
+      <select id="phone-status" name="status">
+        <option value="">All statuses</option><option value="active">Active</option>
+        <option value="archived">Archived</option><option value="paused">Paused</option>
+      </select>
+    </div>
+    <button type="submit">Apply filters</button><a href="/catalog">Reset</a>
+  </form>
+</details>
+
 <script>
   // Update active filter styling based on URL params
   function updateActiveFilter() {
     const params = new URLSearchParams(window.location.search);
     const domain = params.get('domain');
     const status = params.get('status');
+    document.querySelectorAll<HTMLSelectElement>('.phone-filters select').forEach(select => {
+      select.value = params.get(select.name) || '';
+    });
 
     // Remove all active classes
     document.querySelectorAll('.filters a').forEach(link => {

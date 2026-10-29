@@ -1,8 +1,8 @@
 export const profile = {
   name: 'Kayra Arai Ozturk',
   shortName: 'Kayra Arai',
-  siteUpdated: '2026-09-03',
-  siteUpdatedDisplay: 'September 3, 2026',
+  siteUpdated: '2026-10-29',
+  siteUpdatedDisplay: 'October 29, 2026',
   professionalTitle: 'Security & AI Systems Engineer',
   summary:
     'Security and AI systems engineer working across browser and network security, LLM reliability and safety, local AI infrastructure, GPU systems, and production software.',

@@ -166,7 +166,7 @@ for (const vpName of ['mobile', 'narrow'] as const) {
 
       // Assertion 17 — footer-nav standalone links should have ≥44 tap area
       const sizes = await page.evaluate(() => {
-        const anchors = Array.from(document.querySelectorAll('.footer-nav a')) as HTMLElement[];
+        const anchors = Array.from(document.querySelectorAll('.mobile-footer a')) as HTMLElement[];
         return anchors.map((a) => {
           const rect = a.getBoundingClientRect();
           return {
@@ -185,7 +185,7 @@ for (const vpName of ['mobile', 'narrow'] as const) {
 
       // Brand/logo link is also standalone
       const brand = await page.evaluate(() => {
-        const el = document.querySelector('.brand a') as HTMLElement | null;
+        const el = document.querySelector('.mobile-home') as HTMLElement | null;
         if (!el) return null;
         const r = el.getBoundingClientRect();
         return { width: r.width, height: r.height };

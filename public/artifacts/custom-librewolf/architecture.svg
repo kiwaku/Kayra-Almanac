@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="920" viewBox="0 0 720 920" role="img" aria-labelledby="title desc">
+  <title id="title">Custom LibreWolf: documented stack architecture</title>
+  <desc id="desc">A diagram of the documented macOS setup, not a runtime capture. LibreWolf uses local DNS via dnsmasq and Unbound, local SearXNG for search, and a native messaging collector for DNS forwarder attribution in its extension.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="none" stroke="#222" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="720" height="920" fill="#fff"/>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="48" font-size="27" font-weight="bold" font-style="italic">Custom LibreWolf</text>
+    <text x="36" y="74" font-size="14" fill="#555">Documented architecture / single-user macOS setup</text>
+    <path d="M36 92H684" stroke="#aaa"/>
+    <rect x="36" y="116" width="648" height="116" fill="#f7f7f7" stroke="#222"/>
+    <text x="56" y="146" font-size="21" font-weight="bold">LibreWolf</text>
+    <text x="56" y="175" font-size="16">daily: persistent state / clean: session-only state</text>
+    <text x="56" y="202" font-size="15">arkenfox + profile overlays / FPP on / RFP off</text>
+    <text x="36" y="278" font-size="13" font-family="Courier New, monospace" fill="#555">01 / DNS PATH</text>
+    <rect x="36" y="294" width="274" height="70" fill="#fff" stroke="#222"/>
+    <text x="54" y="323" font-size="19" font-weight="bold">dnsmasq</text>
+    <text x="54" y="347" font-size="15" font-family="Courier New, monospace">127.0.0.1:53</text>
+    <path d="M312 330H378" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="388" y="294" width="296" height="70" fill="#fff" stroke="#222"/>
+    <text x="406" y="323" font-size="19" font-weight="bold">Unbound</text>
+    <text x="406" y="347" font-size="15" font-family="Courier New, monospace">127.0.0.1:5335</text>
+    <text x="36" y="393" font-size="16">DNS-over-TLS forwarders: Quad9 / Mullvad / Control D</text>
+    <text x="36" y="441" font-size="13" font-family="Courier New, monospace" fill="#555">02 / SEARCH PATH</text>
+    <rect x="36" y="457" width="648" height="70" fill="#fff" stroke="#222"/>
+    <text x="54" y="486" font-size="19" font-weight="bold">SearXNG</text>
+    <text x="54" y="510" font-size="15" font-family="Courier New, monospace">127.0.0.1:8888 / native launchd service</text>
+    <text x="36" y="557" font-size="16">curl_cffi: DDG / Brave / Mojeek / Karmasearch</text>
+    <text x="36" y="582" font-size="15" fill="#555">Google, Bing, and Yandex disabled across category fan-out.</text>
+    <text x="36" y="630" font-size="13" font-family="Courier New, monospace" fill="#555">03 / DNS ATTRIBUTION PATH</text>
+    <rect x="36" y="646" width="648" height="126" fill="#f7f7f7" stroke="#222"/>
+    <text x="56" y="678" font-size="17">Unbound dnstap</text>
+    <path d="M232 672H280" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="296" y="678" font-size="17">Python collector / Unix socket</text>
+    <path d="M56 696V721H102" stroke="#222" stroke-width="1.5" fill="none" marker-end="url(#arrow)"/>
+    <text x="120" y="728" font-size="17">Native messaging</text>
+    <path d="M300 722H340" stroke="#222" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="356" y="728" font-size="17" font-weight="bold">Privacy Stack Viewer</text>
+    <text x="36" y="808" font-size="16">Extension: tab TLS state / DNS attribution / search stats</text>
+    <text x="36" y="835" font-size="15" fill="#555">Attribution has explicit unavailable and ambiguous states.</text>
+    <path d="M36 860H684" stroke="#aaa"/>
+    <text x="36" y="890" font-size="13" fill="#555">Diagram of the archived design. Not a screenshot or anonymity guarantee.</text>
+  </g>
+</svg>

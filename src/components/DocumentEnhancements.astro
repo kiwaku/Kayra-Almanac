@@ -1,0 +1,42 @@
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.abstract .diagram-section > a.lightbox')) {
+    const image = link.querySelector('img');
+    if (!image) continue;
+    const tools = document.createElement('p');
+    tools.className = 'figure-tools';
+    const enlarge = document.createElement('a');
+    enlarge.href = link.href;
+    enlarge.className = 'lightbox';
+    enlarge.dataset.alt = image.alt;
+    enlarge.textContent = 'Enlarge image';
+    tools.append(enlarge);
+    link.after(tools);
+  }
+
+  for (const table of document.querySelectorAll<HTMLTableElement>('main table')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'table-scroll';
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', table.caption?.textContent || 'Data table');
+    table.before(wrapper);
+    wrapper.append(table);
+    const hint = document.createElement('p');
+    hint.className = 'table-hint';
+    hint.textContent = 'Scroll sideways to see all columns';
+    wrapper.before(hint);
+    const update = () => {
+      const scrolls = wrapper.scrollWidth > wrapper.clientWidth + 1;
+      hint.hidden = !scrolls;
+      if (scrolls) wrapper.tabIndex = 0;
+      else wrapper.removeAttribute('tabindex');
+    };
+    new ResizeObserver(update).observe(wrapper);
+    update();
+  }
+  document.querySelectorAll('.page-contents a').forEach(link => {
+    link.addEventListener('click', () => {
+      const disclosure = link.closest('details');
+      if (disclosure) disclosure.open = false;
+    });
+  });
+</script>

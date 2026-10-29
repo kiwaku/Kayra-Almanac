@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
+import DocumentContents from '../components/DocumentContents.astro';
 const parts = await getCollection('hardware');
+const rendered = await Promise.all(parts.map(async entry => ({ entry, ...await entry.render() })));
 const grouped = parts.reduce((acc, p) => {
   (acc[p.data.part] ||= []).push(p);
   return acc;
@@ -21,16 +23,8 @@ Images: ${entry.data.images.join(', ')}` : ''}
 ---
 <Base title="Hardware — Hephaestus" rawMarkdown={rawMarkdown}>
   <h1>Hardware: Hephaestus</h1>
-  {Object.entries(grouped).map(async ([part, list]) => (
-    <>
-      {list.map(async (entry) => {
-        const { Content } = await entry.render();
-        return (
-          <article class="card">
-            <Content />
-          </article>
-        );
-      })}
-    </>
+  <DocumentContents headings={parts.map(entry => ({ depth: 2, slug: entry.slug, text: entry.data.title }))} />
+  {rendered.map(({entry, Content}) => (
+    <article class="card" id={entry.slug}><Content /></article>
   ))}
 </Base>

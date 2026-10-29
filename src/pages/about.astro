@@ -4,6 +4,10 @@ import { profile } from '../data/profile';
 ---
 <Base title="About">
   <h1>About</h1>
+  <nav class="about-sections" aria-label="About sections">
+    <a href="#background">Background</a><a href="#experience">Experience</a>
+    <a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+  </nav>
 
   <p>{profile.summary}</p>
   <nav class="site-guide" aria-label="Portfolio and Almanac">
@@ -19,7 +23,7 @@ import { profile } from '../data/profile';
     </div>
   </nav>
 
-  <h2>Technical Background</h2>
+  <h2 id="background">Technical Background</h2>
 
   <h3>Areas of Focus</h3>
   <ul>
@@ -48,7 +52,7 @@ import { profile } from '../data/profile';
 
   <p>LLM reliability and multi-provider safety evaluation through <a href="/projects/redllm">RedLLM</a>; private local-model infrastructure through <a href="/projects/qut">Qut</a> and <a href="/projects/hephaestus">Hephaestus</a>; sole full-stack development of <a href={profile.links.fittomoAppStore} target="_blank" rel="noopener noreferrer">Fittomo</a>; and privacy / network systems work.</p>
 
-  <h2>Professional Experience</h2>
+  <h2 id="experience">Professional Experience</h2>
 
   <div class="experience-list">
     <div class="experience-item">
@@ -114,7 +118,7 @@ import { profile } from '../data/profile';
     </div>
   </div>
 
-  <h2>Timeline</h2>
+  <h2 id="timeline">Timeline</h2>
 
   <div class="phase-timeline">
 
@@ -353,7 +357,7 @@ import { profile } from '../data/profile';
 
   </div>
 
-  <h2>Contact & Links</h2>
+  <h2 id="contact">Contact & Links</h2>
 
   <p><strong>Professional Portfolio:</strong> <a href={profile.links.portfolio} target="_blank" rel="noopener noreferrer">kayra-bios-portfolio.vercel.app</a></p>
   <p><strong>Resume:</strong> <a href={profile.links.resume}>[Current PDF]</a></p>

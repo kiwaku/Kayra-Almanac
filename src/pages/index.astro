@@ -8,7 +8,12 @@ const logbook = (await getCollection('logbook'))
   .sort((a,b)=> a.data.date < b.data.date ? 1 : -1)
   .slice(0,5);
 
-const flagships = (await getCollection('projects')).filter(p => p.data.featured);
+const projects = await getCollection('projects');
+const flagships = projects.filter(p => p.data.featured);
+const selected = projects.filter(p => p.data.overview?.order !== undefined)
+  .sort((a, b) => (a.data.overview?.order ?? 0) - (b.data.overview?.order ?? 0));
+const otherProjects = projects.filter(p => p.data.overview?.order === undefined)
+  .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
 
 // Generate markdown representation of featured content
 const rawMarkdown = `# Featured Projects
@@ -27,12 +32,40 @@ ${logbook.map(e => `- ${e.data.date} — ${e.data.title}${e.data.anomaly ? ' ⚠
 ---
 <Base title="Kayra — Workshop Almanac" rawMarkdown={rawMarkdown}>
   <section class="home">
-    <p class="index-kicker">
-      Three flagship builds. <em class="muted">Full list in</em>
+    <section class="mobile-work" aria-labelledby="selected-work-heading">
+      <h1 id="selected-work-heading">Projects</h1>
+      <ol class="work-list">
+        {selected.map(({ data }) => (
+          <li>
+            <h2><a href={`/projects/${data.id}`}>{data.title}</a> <span class="work-year">{data.year}</span></h2>
+            <p class="work-subject">{data.overview!.subject}</p>
+            <p>{data.overview!.description}</p>
+            <p class="work-result">{data.overview!.result}</p>
+            {data.id === 'ferrum-ii' && <p class="overview-context">Synthetic-traffic measurement; <a href="/projects/ferrum-iii">real-data evaluation in Layer III</a>.</p>}
+            <div class="work-actions">
+              <a href={`/projects/${data.id}`}>Project notes</a>
+              <a href={data.overview!.evidence} class="lightbox" data-alt={data.overview!.evidenceAlt}>{data.overview!.evidenceLabel}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <section class="work-archive" aria-labelledby="more-work-heading">
+        <h2 id="more-work-heading">More from the workshop</h2>
+        <ul>
+          {otherProjects.map(({ data }) => (
+            <li><a href={`/projects/${data.id}`}>{data.title}</a><span>{data.domain.join(' / ')}</span></li>
+          ))}
+        </ul>
+        <a class="archive-link" href="/catalog">Full catalog with summaries</a>
+      </section>
+    </section>
+
+    <p class="index-kicker desktop-work">
+      {flagships.length} featured builds. <em class="muted">Full list in</em>
       <a href="/catalog">CATALOG</a>
     </p>
 
-    <ol class="diamondlist">
+    <ol class="diamondlist desktop-work">
       {await Promise.all(flagships.map(async (project) => {
         const { data } = project;
         const { Content } = await project.render();

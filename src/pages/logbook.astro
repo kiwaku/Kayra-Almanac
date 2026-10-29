@@ -3,6 +3,8 @@ import Base from '../layouts/SectionLayout.astro';
 import { getCollection } from 'astro:content';
 const entries = (await getCollection('logbook'))
   .sort((a,b)=> a.data.date < b.data.date ? 1 : -1);
+const projects = await getCollection('projects');
+const projectTitles = new Map(projects.map(p => [p.data.id, p.data.title]));
 const byYear = entries.reduce((acc, e)=>{
   const y = e.data.date.slice(0,4);
   (acc[y] ||= []).push(e);
@@ -30,8 +32,9 @@ Project: ${e.data.project}` : ''}${e.data.anomaly ? `
         {list.map(e=> (
           <li id={e.slug}>
             {e.data.anomaly && <span style="color:#b33a3a;">⚠︎ </span>}
-            <a href={`/logbook/${e.slug}`}>{e.data.date} — {e.data.title}</a>
-            <span class="meta">
+            <a href={`/logbook/${e.slug}`}><span class="entry-title">{e.data.title}</span></a>
+            <span class="entry-date"><time datetime={e.data.date}>{e.data.date}</time>{e.data.project && <a href={`/projects/${e.data.project}`}>{projectTitles.get(e.data.project) || e.data.project}</a>}</span>
+            <span class="meta entry-tags">
               [{e.data.tags.join(', ')}]
               {e.data.project && ` · project: ${e.data.project}`}
             </span>

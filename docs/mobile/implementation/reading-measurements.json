@@ -1,0 +1,705 @@
+[
+  {
+    "name": "home",
+    "path": "/",
+    "documentHeight": 2126,
+    "headings": [
+      {
+        "text": "Projects",
+        "tag": "H1",
+        "y": 84
+      },
+      {
+        "text": "Ferrum: Layer II 2026",
+        "tag": "H2",
+        "y": 132
+      },
+      {
+        "text": "RedLLM 2025",
+        "tag": "H2",
+        "y": 459
+      },
+      {
+        "text": "Custom LibreWolf 2026",
+        "tag": "H2",
+        "y": 737
+      },
+      {
+        "text": "More from the workshop",
+        "tag": "H2",
+        "y": 1018
+      },
+      {
+        "text": "CREST-SNN (2025)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Hephaestus (2025)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Custom LibreWolf (2026)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Ferrum: Layer II (2026)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Himorogi (2025)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "RedLLM (2025)",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Latest Logbook",
+        "tag": "H3",
+        "y": 1523
+      }
+    ],
+    "words": 235,
+    "firstImage": null
+  },
+  {
+    "name": "hephaestus",
+    "path": "/projects/hephaestus",
+    "documentHeight": 10781,
+    "headings": [
+      {
+        "text": "Hephaestus (2025)",
+        "tag": "H1",
+        "y": 128
+      },
+      {
+        "text": "Build notes",
+        "tag": "H2",
+        "y": 754
+      },
+      {
+        "text": "At a glance",
+        "tag": "H3",
+        "y": 1448
+      },
+      {
+        "text": "Diagram 1 — Multi-Plane Virtual Networking Topology",
+        "tag": "H2",
+        "y": 2493
+      },
+      {
+        "text": "Diagram 2 — Slot & Power Map (Throughput Mode)",
+        "tag": "H2",
+        "y": 4181
+      },
+      {
+        "text": "What this box is actually for",
+        "tag": "H3",
+        "y": 6503
+      },
+      {
+        "text": "Capabilities map (what this machine can do)",
+        "tag": "H3",
+        "y": 6663
+      },
+      {
+        "text": "Build logs",
+        "tag": "H3",
+        "y": 7988
+      },
+      {
+        "text": "Images",
+        "tag": "H2",
+        "y": 8849
+      },
+      {
+        "text": "Logbook",
+        "tag": "H2",
+        "y": 9412
+      },
+      {
+        "text": "Related",
+        "tag": "H2",
+        "y": 10361
+      }
+    ],
+    "words": 1425,
+    "firstImage": {
+      "y": 354,
+      "width": 358,
+      "height": 269
+    }
+  },
+  {
+    "name": "ferrum",
+    "path": "/projects/ferrum-ii",
+    "documentHeight": 23626,
+    "headings": [
+      {
+        "text": "Ferrum: Layer II (2026)",
+        "tag": "H1",
+        "y": 128
+      },
+      {
+        "text": "Build notes",
+        "tag": "H2",
+        "y": 830
+      },
+      {
+        "text": "Zero-Copy Wire-to-Inference: GPU-Accelerated Network Threat Detection and Response via RDMA",
+        "tag": "H1",
+        "y": 0
+      },
+      {
+        "text": "Abstract",
+        "tag": "H2",
+        "y": 891
+      },
+      {
+        "text": "1. Introduction",
+        "tag": "H2",
+        "y": 1616
+      },
+      {
+        "text": "2. Background",
+        "tag": "H2",
+        "y": 3014
+      },
+      {
+        "text": "2.1 The Traditional Packet Processing Pipeline",
+        "tag": "H3",
+        "y": 3047
+      },
+      {
+        "text": "2.2 RDMA (Remote Direct Memory Access)",
+        "tag": "H3",
+        "y": 3685
+      },
+      {
+        "text": "2.3 GPUDirect RDMA",
+        "tag": "H3",
+        "y": 4376
+      },
+      {
+        "text": "2.4 ML-Based Network Intrusion Detection",
+        "tag": "H3",
+        "y": 4942
+      },
+      {
+        "text": "3. System Design",
+        "tag": "H2",
+        "y": 5346
+      },
+      {
+        "text": "3.1 Overview",
+        "tag": "H3",
+        "y": 5379
+      },
+      {
+        "text": "3.2 Ring Buffer Architecture",
+        "tag": "H3",
+        "y": 5790
+      },
+      {
+        "text": "3.3 CUDA Processing Pipeline",
+        "tag": "H3",
+        "y": 6405
+      },
+      {
+        "text": "3.4 Bidirectional RDMA",
+        "tag": "H3",
+        "y": 7403
+      },
+      {
+        "text": "3.5 PCIe Write Ordering",
+        "tag": "H3",
+        "y": 7815
+      }
+    ],
+    "words": 3872,
+    "firstImage": {
+      "y": 436,
+      "width": 358,
+      "height": 262
+    }
+  },
+  {
+    "name": "catalog",
+    "path": "/catalog",
+    "documentHeight": 2719,
+    "headings": [
+      {
+        "text": "Catalog",
+        "tag": "H1",
+        "y": 96
+      },
+      {
+        "text": "Hephaestus (2025)",
+        "tag": "H2",
+        "y": 255
+      },
+      {
+        "text": "Qut (2026)",
+        "tag": "H2",
+        "y": 455
+      },
+      {
+        "text": "ORBIT-RXTX (2025)",
+        "tag": "H2",
+        "y": 654
+      },
+      {
+        "text": "Ferrum: Layer I (2026)",
+        "tag": "H2",
+        "y": 829
+      },
+      {
+        "text": "Ferrum: Layer II (2026)",
+        "tag": "H2",
+        "y": 1028
+      },
+      {
+        "text": "Ferrum: Layer III (2026)",
+        "tag": "H2",
+        "y": 1204
+      },
+      {
+        "text": "RedLLM (2025)",
+        "tag": "H2",
+        "y": 1403
+      },
+      {
+        "text": "Himorogi (2025)",
+        "tag": "H2",
+        "y": 1578
+      },
+      {
+        "text": "Sentinel (2025)",
+        "tag": "H2",
+        "y": 1777
+      },
+      {
+        "text": "CREST-SNN (2025)",
+        "tag": "H2",
+        "y": 1953
+      },
+      {
+        "text": "Moltbot: Agent Lab (2026)",
+        "tag": "H2",
+        "y": 2152
+      },
+      {
+        "text": "Custom LibreWolf (2026)",
+        "tag": "H2",
+        "y": 2351
+      }
+    ],
+    "words": 306,
+    "firstImage": null
+  },
+  {
+    "name": "logbook",
+    "path": "/logbook",
+    "documentHeight": 6175,
+    "headings": [
+      {
+        "text": "Logbook",
+        "tag": "H1",
+        "y": 96
+      },
+      {
+        "text": "2026",
+        "tag": "H2",
+        "y": 144
+      },
+      {
+        "text": "2025",
+        "tag": "H2",
+        "y": 5468
+      }
+    ],
+    "words": 510,
+    "firstImage": null
+  },
+  {
+    "name": "log-entry",
+    "path": "/logbook/2026-04-23-custom-librewolf-day-one",
+    "documentHeight": 8073,
+    "headings": [
+      {
+        "text": "Custom LibreWolf: Day One — The Stack Lands",
+        "tag": "H1",
+        "y": 132
+      },
+      {
+        "text": "Decisions to record first",
+        "tag": "H3",
+        "y": 509
+      },
+      {
+        "text": "Day 1 about:config prefs",
+        "tag": "H3",
+        "y": 1325
+      },
+      {
+        "text": "Local DNS stack — dnsmasq → Unbound",
+        "tag": "H3",
+        "y": 2378
+      },
+      {
+        "text": "SearXNG via docker-compose",
+        "tag": "H3",
+        "y": 3227
+      },
+      {
+        "text": "Video playback memory fixes",
+        "tag": "H3",
+        "y": 4157
+      },
+      {
+        "text": "Two profiles + containers + dock launchers",
+        "tag": "H3",
+        "y": 5237
+      },
+      {
+        "text": "Update cadence — weekly reapply + daily advisory tripwire",
+        "tag": "H3",
+        "y": 6103
+      },
+      {
+        "text": "MANUAL_SETUP.md — the ordered walkthrough",
+        "tag": "H3",
+        "y": 6852
+      },
+      {
+        "text": "What’s intentionally not yet done",
+        "tag": "H3",
+        "y": 7133
+      }
+    ],
+    "words": 1445,
+    "firstImage": null
+  },
+  {
+    "name": "notebooks",
+    "path": "/notebooks",
+    "documentHeight": 844,
+    "headings": [
+      {
+        "text": "Notebooks",
+        "tag": "H1",
+        "y": 96
+      }
+    ],
+    "words": 40,
+    "firstImage": null
+  },
+  {
+    "name": "notebook",
+    "path": "/notebooks/hephaestus-hardware",
+    "documentHeight": 4285,
+    "headings": [
+      {
+        "text": "Hephaestus: Hardware & Compute Reference",
+        "tag": "H1",
+        "y": 132
+      },
+      {
+        "text": "PCIe Slot Map (Throughput Mode)",
+        "tag": "H2",
+        "y": 336
+      },
+      {
+        "text": "VFIO Passthrough",
+        "tag": "H2",
+        "y": 918
+      },
+      {
+        "text": "CUDA VM — Inference Server",
+        "tag": "H2",
+        "y": 1448
+      },
+      {
+        "text": "llama-server (systemd)",
+        "tag": "H3",
+        "y": 1481
+      },
+      {
+        "text": "GPU management",
+        "tag": "H3",
+        "y": 1646
+      },
+      {
+        "text": "API endpoints (from CUDA VM or tunneled)",
+        "tag": "H3",
+        "y": 1775
+      },
+      {
+        "text": "Netplan (CUDA VM)",
+        "tag": "H3",
+        "y": 1908
+      },
+      {
+        "text": "InfiniBand Fabric",
+        "tag": "H2",
+        "y": 2102
+      },
+      {
+        "text": "Port wiring",
+        "tag": "H3",
+        "y": 2187
+      },
+      {
+        "text": "Interface mapping",
+        "tag": "H3",
+        "y": 2269
+      },
+      {
+        "text": "Bandwidth reality",
+        "tag": "H3",
+        "y": 2471
+      },
+      {
+        "text": "IPoIB subnets",
+        "tag": "H3",
+        "y": 2686
+      },
+      {
+        "text": "Driver state",
+        "tag": "H3",
+        "y": 2794
+      },
+      {
+        "text": "P40 Thermal",
+        "tag": "H2",
+        "y": 2995
+      },
+      {
+        "text": "Hardware Debugging",
+        "tag": "H2",
+        "y": 3290
+      }
+    ],
+    "words": 581,
+    "firstImage": null
+  },
+  {
+    "name": "hardware",
+    "path": "/hardware",
+    "documentHeight": 4966,
+    "headings": [
+      {
+        "text": "Hardware: Hephaestus",
+        "tag": "H1",
+        "y": 96
+      },
+      {
+        "text": "Wiring & Physical Topology",
+        "tag": "H2",
+        "y": 222
+      },
+      {
+        "text": "PCIe Slot Map",
+        "tag": "H3",
+        "y": 255
+      },
+      {
+        "text": "Power Routing",
+        "tag": "H3",
+        "y": 984
+      },
+      {
+        "text": "Cooling Wiring",
+        "tag": "H3",
+        "y": 1556
+      },
+      {
+        "text": "Network Cabling",
+        "tag": "H3",
+        "y": 2047
+      },
+      {
+        "text": "Related Material",
+        "tag": "H2",
+        "y": 2498
+      },
+      {
+        "text": "Bill of Materials",
+        "tag": "H2",
+        "y": 2718
+      },
+      {
+        "text": "Related Material",
+        "tag": "H2",
+        "y": 4481
+      }
+    ],
+    "words": 571,
+    "firstImage": null
+  },
+  {
+    "name": "about",
+    "path": "/about",
+    "documentHeight": 9762,
+    "headings": [
+      {
+        "text": "About",
+        "tag": "H1",
+        "y": 96
+      },
+      {
+        "text": "Technical Background",
+        "tag": "H2",
+        "y": 430
+      },
+      {
+        "text": "Areas of Focus",
+        "tag": "H3",
+        "y": 494
+      },
+      {
+        "text": "Tools & Stack",
+        "tag": "H3",
+        "y": 692
+      },
+      {
+        "text": "Certifications",
+        "tag": "H3",
+        "y": 1097
+      },
+      {
+        "text": "Current Work",
+        "tag": "H2",
+        "y": 1284
+      },
+      {
+        "text": "Professional Experience",
+        "tag": "H2",
+        "y": 1504
+      },
+      {
+        "text": "Timeline",
+        "tag": "H2",
+        "y": 3516
+      },
+      {
+        "text": "Contact & Links",
+        "tag": "H2",
+        "y": 9164
+      },
+      {
+        "text": "Site Philosophy",
+        "tag": "H2",
+        "y": 9483
+      }
+    ],
+    "words": 1272,
+    "firstImage": {
+      "y": 3638,
+      "width": 19,
+      "height": 13
+    }
+  },
+  {
+    "name": "gallery",
+    "path": "/gallery?project=hephaestus",
+    "documentHeight": 4640,
+    "headings": [
+      {
+        "text": "Gallery",
+        "tag": "H1",
+        "y": 96
+      },
+      {
+        "text": "CREST-SNN",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Custom LibreWolf",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Ferrum: Layer II",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Ferrum: Layer III",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Hephaestus",
+        "tag": "H2",
+        "y": 274
+      },
+      {
+        "text": "Himorogi",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "ORBIT-RXTX",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Qut",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "RedLLM",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Sentinel",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Intel i350-T4 Soft-Brick & NVM-Level Recovery Plan",
+        "tag": "H2",
+        "y": 846
+      },
+      {
+        "text": "DU99D4: Memory Init Failure (b7) & Early Investigation",
+        "tag": "H2",
+        "y": 1094
+      },
+      {
+        "text": "BIOS Reflash (ZX-DU99D4 V1.12) via CH341A",
+        "tag": "H2",
+        "y": 1516
+      },
+      {
+        "text": "ORBIT-RXTX: Stage 1 Bring-up & NanoVNA Results",
+        "tag": "H2",
+        "y": 0
+      },
+      {
+        "text": "Ferrum I: SPAN-to-PCAP Truth Pipeline Validated",
+        "tag": "H2",
+        "y": 0
+      }
+    ],
+    "words": 100,
+    "firstImage": {
+      "y": 312,
+      "width": 171,
+      "height": 128
+    }
+  },
+  {
+    "menuHeight": 256.5
+  }
+]

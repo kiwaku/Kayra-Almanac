@@ -9,16 +9,20 @@ import ImageViewer from '../components/ImageViewer.astro';
 import DocumentEnhancements from '../components/DocumentEnhancements.astro';
 const { title = 'Kayra — Workshop Almanac', rawMarkdown } = Astro.props;
 const pageTitle = title === 'Kayra — Workshop Almanac'
-  ? title
-  : `${title} — Kayra's Workshop Almanac`;
+  ? `${profile.name} — Workshop Almanac`
+  : `${title} — ${profile.name}’s Workshop Almanac`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const description = `${profile.professionalTitle}: extended technical archive covering security, LLM systems, local AI infrastructure, GPU/network research, hardware, and RF.`;
+const siteDescription = `${profile.name}’s engineering projects and technical notes on security, LLM inference, GPU networking, hardware and RF.`;
+const description = title === 'About'
+  ? `About ${profile.name}, co-founder and CTO of LAIVU and former enterprise security intern at Mercari. Background, projects and contact details.`
+  : siteDescription;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: "Kayra's Workshop Almanac",
   url: Astro.site,
-  description,
+  description: siteDescription,
+  author: { '@id': `${profile.links.portfolio}#kayra` },
   inLanguage: 'en',
   dateModified: profile.siteUpdated,
 };
@@ -38,7 +42,7 @@ const structuredData = {
     <meta property="og:title" content={pageTitle}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonicalUrl}>
-    <meta property="og:image" content="/og-default.jpg">
+    <meta property="og:image" content={new URL("/og-default.jpg", Astro.site).href}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
